@@ -4,7 +4,7 @@ Turn a real human body in 3D, look inside it, and learn what each part does. The
 
 ![3D Anatomy Explorer screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/anatomy-explorer-3d/
+**Live demo:** https://anatomy.aflah.xyz/
 
 ## Features
 
