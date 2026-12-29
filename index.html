@@ -1,5 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Anatomy Explorer by Mohammed Aflah</title><meta name="description" content="Turn a real human body in 3D, look inside it, and learn what each part does."><meta name="author" content="Mohammed Aflah"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23c9d3f0'/><path d='M16 27C5 19 5 9 11 8c3 0 5 3 5 3s2-3 5-3c6 1 6 11-5 19z' fill='%23b8323a'/></svg>"><link rel="stylesheet" href="src/style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
-<canvas id="view" tabindex="0" aria-label="3D body. Drag to turn it, scroll to zoom, press a part to read about it."></canvas>
-<aside id="left"><h1>3D anatomy explorer</h1><label for="find">Find a part</label><input id="find" list="names" autocomplete="off" placeholder="Pancreas"><datalist id="names"></datalist><fieldset id="systems"><legend>Show</legend></fieldset><div class="row"><button id="front">Front</button><button id="back">Back</button><button id="quiz">Quiz me</button></div></aside>
-<aside id="card" aria-live="polite"><h2 id="name">Loading the body</h2><p id="text"></p><div class="row" id="acts"></div></aside><a id="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a><p id="credit">Body: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. For learning, not medical advice.</p>
-<script type="module" src="src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>3D Anatomy Explorer by Mohammed Aflah</title>
+    <meta name="description" content="Turn a real human body in 3D, look inside it, and learn what each part does." />
+    <meta name="author" content="Mohammed Aflah" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23c9d3f0'/><path d='M16 27C5 19 5 9 11 8c3 0 5 3 5 3s2-3 5-3c6 1 6 11-5 19z' fill='%23b8323a'/></svg>"
+    />
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="3D body. Drag to turn it, scroll to zoom, press a part to read about it."
+    ></canvas>
+    <aside id="left">
+      <h1>3D anatomy explorer</h1>
+      <label for="find">Find a part</label
+      ><input id="find" list="names" autocomplete="off" placeholder="Pancreas" /><datalist id="names"></datalist>
+      <fieldset id="systems"><legend>Show</legend></fieldset>
+      <div class="row">
+        <button id="front">Front</button><button id="back">Back</button><button id="quiz">Quiz me</button>
+      </div>
+    </aside>
+    <aside id="card" aria-live="polite">
+      <h2 id="name">Loading the body</h2>
+      <p id="text"></p>
+      <div class="row" id="acts"></div>
+    </aside>
+    <a id="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
+    <p id="credit">
+      Body: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. For learning, not medical advice.
+    </p>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
