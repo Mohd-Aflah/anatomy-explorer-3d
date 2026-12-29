@@ -34,7 +34,7 @@ const g = (n) => (id) => groups[n]?.has(id),
     (id) =>
       a.some((f) => f(id));
 // id, system, rule, triangles
-const heartPart = any(r(/^(Wall of|Cavity of)|papillary muscle|leaflet of|cusp of/i)),
+const heartPart = any(r(/^(?:Wall of|Cavity of)|(?:papillary muscle|leaflet of|cusp of)/i)),
   coronary = not(any(g('heart'), r(/coronary|cardiac vein/i)), heartPart);
 const LIST = [
   ['skin', 'skin', r(/^Skin$/), 16000],
@@ -143,7 +143,7 @@ let vAt = 0,
 const lo = [-900, -100, -900],
   span = 1800;
 for (const [id, system, rule, want] of LIST) {
-  const ids = Object.keys(name).filter(rule),
+  const ids = Object.keys(name).filter((key) => rule(key)),
     V = [],
     I = [],
     seen = new Map();
@@ -219,6 +219,6 @@ if (process.argv[4])
     Object.keys(name)
       .filter((f) => !used[f])
       .map((f) => name[f])
-      .sort()
+      .sort((a, b) => a.localeCompare(b))
       .join('|'),
   );
