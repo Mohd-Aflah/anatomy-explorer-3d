@@ -34,7 +34,7 @@ const g = (n) => (id) => groups[n]?.has(id),
     (id) =>
       a.some((f) => f(id));
 // id, system, rule, triangles
-const heartPart = any(r(/^(?:Wall of|Cavity of)|(?:papillary muscle|leaflet of|cusp of)/i)),
+const heartPart = any(r(/(?:^(?:Wall of|Cavity of))|(?:papillary muscle|leaflet of|cusp of)/i)),
   coronary = not(any(g('heart'), r(/coronary|cardiac vein/i)), heartPart);
 const LIST = [
   ['skin', 'skin', r(/^Skin$/), 16000],
