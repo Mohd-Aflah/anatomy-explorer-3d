@@ -22,6 +22,8 @@
 | `tools/measure.mjs` | Writes `sizes.json` |
 | `kit/`, `site/` | Shared frame and styles, and the script that writes the menu and the documentation pages |
 | `documentation/` | The pages that script wrote |
+| `research/check.mjs`, `research/results.json` | The checks in the paper and their results |
+| `docs/PAPER.md` | The research paper |
 | `test/` | Tests |
 
 ## Looking inside

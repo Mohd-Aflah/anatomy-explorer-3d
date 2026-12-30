@@ -1,0 +1,127 @@
+{
+ "height": 171.9,
+ "bones": [
+  {
+   "bone": "humerus",
+   "side": "left",
+   "length": 31,
+   "estimate": 167,
+   "difference": -4.9,
+   "error": 4.54
+  },
+  {
+   "bone": "humerus",
+   "side": "right",
+   "length": 31,
+   "estimate": 166.9,
+   "difference": -5,
+   "error": 4.61
+  },
+  {
+   "bone": "radius",
+   "side": "left",
+   "length": 23.9,
+   "estimate": 169.6,
+   "difference": -2.3,
+   "error": 4.59
+  },
+  {
+   "bone": "radius",
+   "side": "right",
+   "length": 23.8,
+   "estimate": 169,
+   "difference": -2.9,
+   "error": 4.66
+  },
+  {
+   "bone": "ulna",
+   "side": "left",
+   "length": 25.5,
+   "estimate": 169.1,
+   "difference": -2.8,
+   "error": 4.57
+  },
+  {
+   "bone": "ulna",
+   "side": "right",
+   "length": 25.5,
+   "estimate": 168.6,
+   "difference": -3.3,
+   "error": 4.71
+  },
+  {
+   "bone": "femur",
+   "side": "left",
+   "length": 46.7,
+   "estimate": 173.3,
+   "difference": 1.4,
+   "error": 3.97
+  },
+  {
+   "bone": "femur",
+   "side": "right",
+   "length": 46.8,
+   "estimate": 173.6,
+   "difference": 1.7,
+   "error": 4.04
+  },
+  {
+   "bone": "tibia",
+   "side": "left",
+   "length": 38.2,
+   "estimate": 173.8,
+   "difference": 1.9,
+   "error": 3.95
+  },
+  {
+   "bone": "tibia",
+   "side": "right",
+   "length": 38.2,
+   "estimate": 173.9,
+   "difference": 2,
+   "error": 3.97
+  },
+  {
+   "bone": "fibula",
+   "side": "left",
+   "length": 38.4,
+   "estimate": 174.9,
+   "difference": 3,
+   "error": 3.83
+  },
+  {
+   "bone": "fibula",
+   "side": "right",
+   "length": 38.5,
+   "estimate": 175,
+   "difference": 3.1,
+   "error": 3.86
+  }
+ ],
+ "organs": [
+  {
+   "organ": "kidneys",
+   "volume": 103.3,
+   "reference": 145.7,
+   "share": 71
+  },
+  {
+   "organ": "spleen",
+   "volume": 112.7,
+   "reference": 142.9,
+   "share": 79
+  },
+  {
+   "organ": "adrenals",
+   "volume": 9.7,
+   "reference": 6.7,
+   "share": 146
+  },
+  {
+   "organ": "pituitary",
+   "volume": 0.6,
+   "reference": 0.6,
+   "share": 105
+  }
+ ]
+}

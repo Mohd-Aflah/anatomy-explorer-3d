@@ -1,0 +1,29 @@
+/* The look of this site alone: its layout, typeface, colours and shapes. It is laid over the shared rules. Copyright (c) 2026 Mohammed Aflah. */
+@font-face { font-family: "Cabin"; src: url("cabin-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("eb-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+:root { --page: oklch(0.96 0.014 60); --surface: oklch(1 0.004 60); --sunken: oklch(0.925 0.02 60); --ink: oklch(0.22 0.02 60); --soft: oklch(0.45 0.02 60); --line: oklch(0.86 0.021 60); --strong-line: oklch(0.58 0.014 60); --brand: oklch(0.42 0.13 25); --brand-ink: #fff; --brand-wash: oklch(0.92 0.05 25); --bar-soft: oklch(0.77 0.059 25); --nav: oklch(1 0.004 60); --nav-ink: oklch(0.22 0.02 60); --nav-soft: oklch(0.45 0.02 60); --nav-line: oklch(0.86 0.021 60); --nav-mark: oklch(0.42 0.13 25); --nav-wash: oklch(0.92 0.05 25); --nav-hover: oklch(0.925 0.02 60); --nav-on: oklch(0.22 0.02 60); --nav-mark-ink: #fff;
+  --sans: "Cabin", system-ui, sans-serif; --head: "EB Garamond", Georgia, serif; --r: 2px; --edge: clamp(1rem, 3vw, 2.75rem); }
+:root[data-theme="dark"] { --page: oklch(0.195 0.016 30); --surface: oklch(0.24 0.016 30); --sunken: oklch(0.295 0.022 30); --ink: oklch(0.955 0.02 30); --soft: oklch(0.79 0.02 30); --line: oklch(0.36 0.024 30); --strong-line: oklch(0.62 0.016 30); --brand: oklch(0.84 0.08 40); --brand-ink: oklch(0.18 0.04 40); --brand-wash: oklch(0.335 0.044 40); --bar-soft: oklch(0.53 0.036 40); --nav: oklch(0.24 0.016 30); --nav-ink: oklch(0.955 0.02 30); --nav-soft: oklch(0.79 0.02 30); --nav-line: oklch(0.36 0.024 30); --nav-mark: oklch(0.84 0.08 40); --nav-wash: oklch(0.335 0.044 40); --nav-hover: oklch(0.295 0.022 30); --nav-on: oklch(0.955 0.02 30); --nav-mark-ink: oklch(0.18 0.04 40); }
+body { font-size: 1.0625rem; }
+h1, h2, h3, .brand { font-family: var(--head); }
+h1 { font-size: 2.2399999999999998rem; font-weight: 520; letter-spacing: -0.015em; line-height: 1.12; } h2 { font-weight: 520; }
+main { max-width: 92rem; }
+.panel { border-radius: 2px; } main button:not(.plain), .btn { border-radius: var(--r); }
+main input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), main select, main textarea, .note, .prose pre { border-radius: 2px; }
+.panel { background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 1rem 0 0.5rem; } .panel .panel { border-top-width: 1px; }
+.topbar { background: var(--nav); border-color: var(--nav-line); } .topbar .brand, .side .brand { color: var(--nav-ink); } .topbar .btn { background: none; color: var(--nav-ink); border-color: var(--nav-line); }
+.side { background: var(--nav); } .side nav a { color: var(--nav-ink); border-radius: 2px; } .side nav a:hover { background: var(--nav-hover); } .side nav p, .side footer { color: var(--nav-soft); } .side nav a:is(.active, [aria-current]) { background: var(--nav-wash); } .side nav a:is(.active, [aria-current]) svg { color: var(--nav-mark); }
+.side nav a { border-radius: 0; } .side nav a:is(.active, [aria-current]) { background: none; color: var(--nav-on); text-decoration: underline; text-decoration-color: var(--nav-mark); text-decoration-thickness: 3px; text-underline-offset: 0.45em; }
+
+
+@media (min-width: 821px) {
+  h1 { font-size: 2.8rem; }
+  .frame { grid-template: ". brand tool" auto "nav nav nav" auto "main main main" 1fr "note note foot" auto / 1fr auto 1fr; } .side { display: contents; } .side footer { display: contents; } .topbar { display: none; }
+  .side > .brand { grid-area: brand; } .side nav { grid-area: nav; } .side footer button { grid-area: tool; align-self: center; justify-self: end; } main { grid-area: main; }
+  .side footer span { grid-area: note; font-size: 0.875rem; color: var(--soft); padding: 1.25rem var(--edge); border-top: 1px solid var(--line); } .side footer span:last-child { grid-area: foot; text-align: right; } .side footer span:last-child br { display: none; } .side footer span:last-child a { margin-left: 0.5rem; } .side footer span a { color: inherit; }
+  .side footer button { background: none; color: var(--nav-ink); border: 1px solid var(--nav-line); } .side footer button:hover { background: var(--nav-hover); } .side nav { display: flex; flex-wrap: wrap; gap: 0.15rem; } .side nav div { display: flex; flex-wrap: wrap; gap: 0.15rem; } .side nav p { display: none; } .side nav a { white-space: nowrap; }
+  .frame::before { content: ""; grid-area: 1 / 1 / 2 / -1; background: var(--nav); }
+  .side > .brand { padding: 1.4rem 0 1.1rem; font-family: var(--head); font-size: 1.75rem; z-index: 1; } .side nav { justify-content: center; gap: 0 1.75rem; padding: 0.35rem var(--edge); background: var(--index-bg, var(--page)); border-block: 1px solid var(--line); } .side nav a { color: var(--ink); } .side nav a:hover { background: var(--sunken); } .side nav a:is(.active, [aria-current]) { color: var(--ink); } .side footer button { margin-right: var(--edge); z-index: 1; } main { justify-self: center; width: 100%; }
+}
+@media (max-width: 820px) { .side { order: 0; } .side footer button { background: none; color: var(--nav-ink); border: 1px solid var(--nav-line); } .side footer a { color: inherit; }  }
+@media print { .side nav, .side > .brand, .side footer { display: none !important; } .frame::before { display: none; } }

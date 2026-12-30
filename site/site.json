@@ -4,27 +4,226 @@
   "url": "https://anatomy.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/anatomy-explorer-3d",
   "hue": 10,
+  "theme": "dark",
   "note": "For learning, not medical advice. Body: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, changed.",
   "packages": ".",
   "out": ".",
   "index": "index.html",
   "nav": [
-    { "name": "Look", "items": [
-      { "label": "Explore", "icon": "heart", "view": "explore" },
-      { "label": "Parts", "icon": "table", "view": "parts" }
-    ] },
-    { "name": "Learn", "items": [
-      { "label": "Paths", "icon": "route", "view": "paths" },
-      { "label": "Quiz", "icon": "check", "view": "quiz" }
-    ] },
-    { "name": "Background", "items": [{ "label": "About the model", "icon": "cube", "view": "about" }] }
+    {
+      "name": "Look",
+      "items": [
+        {
+          "label": "Explore",
+          "icon": "heart",
+          "view": "explore"
+        },
+        {
+          "label": "Parts",
+          "icon": "table",
+          "view": "parts"
+        }
+      ]
+    },
+    {
+      "name": "Learn",
+      "items": [
+        {
+          "label": "Paths",
+          "icon": "route",
+          "view": "paths"
+        },
+        {
+          "label": "Quiz",
+          "icon": "check",
+          "view": "quiz"
+        }
+      ]
+    },
+    {
+      "name": "Background",
+      "items": [
+        {
+          "label": "About the model",
+          "icon": "cube",
+          "view": "about"
+        }
+      ]
+    }
   ],
   "docs": [
-    { "slug": "overview", "title": "Overview", "lead": "What the explorer shows, and how its parts work together.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
-    { "slug": "use", "title": "Using it", "lead": "Looking, cutting, quiz rules, links and the keyboard.", "parts": [["docs/DOCUMENTATION.md", "Looking inside"], ["docs/DOCUMENTATION.md", "Quiz"], ["docs/DOCUMENTATION.md", "Links and what is kept"], ["docs/DOCUMENTATION.md", "Keyboard"]] },
-    { "slug": "model", "title": "Model and sizes", "lead": "How the model was built, how it is stored, and how each size was measured.", "parts": [["docs/DOCUMENTATION.md", "How sizes are measured"], ["docs/DOCUMENTATION.md", "Building the model again"], ["docs/DOCUMENTATION.md", "File format"]] },
-    { "slug": "run", "title": "Run and test it", "lead": "Start it on your computer and run its tests.", "parts": [["README.md", "Run it"], ["README.md", "Test it"]] },
-    { "slug": "code", "title": "Code", "lead": "Where everything is, and how to change texts, colours and paths.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["docs/DOCUMENTATION.md", "Changing a fact or colour"], ["docs/DOCUMENTATION.md", "Changing a path"]] },
-    { "slug": "limits", "title": "Limits", "lead": "What is missing, what it must not be used for, and whose work it uses.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "lead": "What the explorer shows, and how its parts work together.",
+      "parts": [
+        [
+          "README.md",
+          null
+        ],
+        [
+          "README.md",
+          "Features"
+        ],
+        [
+          "README.md",
+          "What was measured"
+        ],
+        [
+          "README.md",
+          "How it works"
+        ]
+      ]
+    },
+    {
+      "slug": "use",
+      "title": "Using it",
+      "lead": "Looking, cutting, quiz rules, links and the keyboard.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Looking inside"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Quiz"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Links and what is kept"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Keyboard"
+        ]
+      ]
+    },
+    {
+      "slug": "model",
+      "title": "Model and sizes",
+      "lead": "How the model was built, how it is stored, and how each size was measured.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "How sizes are measured"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Building the model again"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "File format"
+        ]
+      ]
+    },
+    {
+      "slug": "run",
+      "title": "Run and test it",
+      "lead": "Start it on your computer and run its tests.",
+      "parts": [
+        [
+          "README.md",
+          "Run it"
+        ],
+        [
+          "README.md",
+          "Test it"
+        ]
+      ]
+    },
+    {
+      "slug": "code",
+      "title": "Code",
+      "lead": "Where everything is, and how to change texts, colours and paths.",
+      "parts": [
+        [
+          "docs/DOCUMENTATION.md",
+          "Files"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Changing a fact or colour"
+        ],
+        [
+          "docs/DOCUMENTATION.md",
+          "Changing a path"
+        ]
+      ]
+    },
+    {
+      "slug": "paper",
+      "title": "Research paper",
+      "lead": "How far the sizes of this body model can be trusted.",
+      "parts": [
+        [
+          "docs/PAPER.md",
+          null
+        ],
+        [
+          "docs/PAPER.md",
+          "Abstract"
+        ],
+        [
+          "docs/PAPER.md",
+          "Introduction"
+        ],
+        [
+          "docs/PAPER.md",
+          "Data"
+        ],
+        [
+          "docs/PAPER.md",
+          "Method"
+        ],
+        [
+          "docs/PAPER.md",
+          "Experiments"
+        ],
+        [
+          "docs/PAPER.md",
+          "Results"
+        ],
+        [
+          "docs/PAPER.md",
+          "Discussion"
+        ],
+        [
+          "docs/PAPER.md",
+          "Limits"
+        ],
+        [
+          "docs/PAPER.md",
+          "Ethics and safe use"
+        ],
+        [
+          "docs/PAPER.md",
+          "Reproducing this work"
+        ],
+        [
+          "docs/PAPER.md",
+          "References"
+        ]
+      ]
+    },
+    {
+      "slug": "limits",
+      "title": "Limits",
+      "lead": "What is missing, what it must not be used for, and whose work it uses.",
+      "parts": [
+        [
+          "README.md",
+          "Limits"
+        ],
+        [
+          "README.md",
+          "Credits"
+        ],
+        [
+          "README.md",
+          "Licence and copyright"
+        ]
+      ]
+    }
   ]
 }

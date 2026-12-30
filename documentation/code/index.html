@@ -10,7 +10,8 @@
 <meta property="og:title" content="Code | 3D Anatomy Explorer"><meta property="og:description" content="Where everything is, and how to change texts, colours and paths."><meta property="og:image" content="https://anatomy.aflah.xyz/kit/preview.png">
 <link rel="icon" href="../../kit/icon.svg">
 <link rel="stylesheet" href="../../kit/kit.css">
-<script src="../../kit/kit.js"></script>
+<link rel="stylesheet" href="../../kit/look.css">
+<script src="../../kit/kit.js" data-first="dark"></script>
 </head>
 <body class="frame">
 <a class="skip" href="#main">Skip to the page</a>
@@ -31,12 +32,12 @@
 </div>
 <main id="main" tabindex="-1">
 <div class="docs">
-<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/">Using it</a><a href="../model/">Model and sizes</a><a href="../run/">Run and test it</a><a href="../code/" aria-current="page">Code</a><a href="../limits/">Limits</a></aside>
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/">Using it</a><a href="../model/">Model and sizes</a><a href="../run/">Run and test it</a><a href="../code/" aria-current="page">Code</a><a href="../paper/">Research paper</a><a href="../limits/">Limits</a></aside>
 <article class="prose">
 <h1>Code</h1>
 <p class="lead">Where everything is, and how to change texts, colours and paths.</p>
 <h2 id="files">Files</h2>
-<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/main.js</code></td><td>The page: connects the parts below</td></tr><tr><td><code>src/viewer.js</code></td><td>The 3D view: camera, picking, cutting, names, pictures</td></tr><tr><td><code>src/appearance.js</code></td><td>How strongly each part is drawn, and the cutting plane</td></tr><tr><td><code>src/facts.js</code></td><td>Names, colours and facts</td></tr><tr><td><code>src/paths.js</code></td><td>The guided paths</td></tr><tr><td><code>src/quiz.js</code></td><td>Questions, results and weak parts</td></tr><tr><td><code>src/search.js</code></td><td>Search and links</td></tr><tr><td><code>src/parts.js</code></td><td>The table of parts and its CSV file</td></tr><tr><td><code>src/shape.js</code></td><td>Measures a part from its triangles</td></tr><tr><td><code>src/body.js</code></td><td>Unpacks the model</td></tr><tr><td><code>src/style.css</code></td><td>What only this site needs</td></tr><tr><td><code>model/body.bin</code></td><td>Points and triangles</td></tr><tr><td><code>model/body.json</code></td><td>Where each part starts in <code>body.bin</code></td></tr><tr><td><code>model/sizes.json</code></td><td>Size and volume of each part</td></tr><tr><td><code>tools/pack.mjs</code></td><td>Builds the model from BodyParts3D</td></tr><tr><td><code>tools/measure.mjs</code></td><td>Writes <code>sizes.json</code></td></tr><tr><td><code>kit/</code>, <code>site/</code></td><td>Shared frame and styles, and the script that writes the menu and the documentation pages</td></tr><tr><td><code>documentation/</code></td><td>The pages that script wrote</td></tr><tr><td><code>test/</code></td><td>Tests</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/main.js</code></td><td>The page: connects the parts below</td></tr><tr><td><code>src/viewer.js</code></td><td>The 3D view: camera, picking, cutting, names, pictures</td></tr><tr><td><code>src/appearance.js</code></td><td>How strongly each part is drawn, and the cutting plane</td></tr><tr><td><code>src/facts.js</code></td><td>Names, colours and facts</td></tr><tr><td><code>src/paths.js</code></td><td>The guided paths</td></tr><tr><td><code>src/quiz.js</code></td><td>Questions, results and weak parts</td></tr><tr><td><code>src/search.js</code></td><td>Search and links</td></tr><tr><td><code>src/parts.js</code></td><td>The table of parts and its CSV file</td></tr><tr><td><code>src/shape.js</code></td><td>Measures a part from its triangles</td></tr><tr><td><code>src/body.js</code></td><td>Unpacks the model</td></tr><tr><td><code>src/style.css</code></td><td>What only this site needs</td></tr><tr><td><code>model/body.bin</code></td><td>Points and triangles</td></tr><tr><td><code>model/body.json</code></td><td>Where each part starts in <code>body.bin</code></td></tr><tr><td><code>model/sizes.json</code></td><td>Size and volume of each part</td></tr><tr><td><code>tools/pack.mjs</code></td><td>Builds the model from BodyParts3D</td></tr><tr><td><code>tools/measure.mjs</code></td><td>Writes <code>sizes.json</code></td></tr><tr><td><code>kit/</code>, <code>site/</code></td><td>Shared frame and styles, and the script that writes the menu and the documentation pages</td></tr><tr><td><code>documentation/</code></td><td>The pages that script wrote</td></tr><tr><td><code>research/check.mjs</code>, <code>research/results.json</code></td><td>The checks in the paper and their results</td></tr><tr><td><code>docs/PAPER.md</code></td><td>The research paper</td></tr><tr><td><code>test/</code></td><td>Tests</td></tr></tbody></table></div>
 
 <h2 id="changing-a-fact-or-colour">Changing a fact or colour</h2>
 <p>Edit <code>src/facts.js</code>. Each entry is <code>id: [name, colour, fact]</code>.</p>
@@ -44,7 +45,7 @@
 <h2 id="changing-a-path">Changing a path</h2>
 <p>Edit <code>src/paths.js</code>. Each step is <code>[part, text]</code>. The tests check that every part exists. Where something on the way is not in the model, the text should say so.</p>
 
-<p class="next"><a href="../run/">Back: Run and test it</a><a href="../limits/">Next: Limits</a></p>
+<p class="next"><a href="../run/">Back: Run and test it</a><a href="../paper/">Next: Research paper</a></p>
 </article>
 </div>
 </main>
