@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anatomy.aflah.xyz/sitemap.xml

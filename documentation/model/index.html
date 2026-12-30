@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" style="--h:10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model and sizes | 3D Anatomy Explorer</title>
+<meta name="description" content="How the model was built, how it is stored, and how each size was measured.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://anatomy.aflah.xyz/documentation/model/">
+<meta property="og:title" content="Model and sizes | 3D Anatomy Explorer"><meta property="og:description" content="How the model was built, how it is stored, and how each size was measured."><meta property="og:image" content="https://anatomy.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Anatomy Explorer</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> 3D Anatomy Explorer</a>
+  <nav aria-label="Main">
+    <div><p>Look</p><a href="../../" data-for="explore"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg> Explore</a><a href="../../#parts" data-for="parts"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg> Parts</a></div>
+    <div><p>Learn</p><a href="../../#paths" data-for="paths"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg> Paths</a><a href="../../#quiz" data-for="quiz"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Quiz</a></div>
+    <div><p>Background</p><a href="../../#about" data-for="about"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg> About the model</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/anatomy-explorer-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For learning, not medical advice. Body: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, changed.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../use/">Using it</a><a href="../model/" aria-current="page">Model and sizes</a><a href="../run/">Run and test it</a><a href="../code/">Code</a><a href="../limits/">Limits</a></aside>
+<article class="prose">
+<h1>Model and sizes</h1>
+<p class="lead">How the model was built, how it is stored, and how each size was measured.</p>
+<h2 id="how-sizes-are-measured">How sizes are measured</h2>
+<p><code>tools/measure.mjs</code> reads the finished model, so the sizes are those of what you see, after simplifying.</p>
+<ul>
+<li><strong>Width, height and depth</strong> are those of a box around the part, along the directions of the body. A slanted bone is longer than its box is high</li>
+<li><strong>Pairs:</strong> if all pieces of a part lie clearly left or right of the middle, only the left side is measured</li>
+<li><strong>Volume</strong> is what the outer surface encloses. The stomach therefore counts with its inside. The skin is modelled as a thin layer with two sides, so its volume is that of the layer</li>
+<li><strong>No volume</strong> is given when an edge does not join exactly two triangles, or when two pieces share space, because that space would be counted twice</li>
+</ul>
+<p>Run it again after changing the model:</p>
+<pre><code class="language-bash">node tools/measure.mjs
+</code></pre>
+
+<h2 id="building-the-model-again">Building the model again</h2>
+<ol>
+<li>From the <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D download page</a>, get <code>partof_BP3D_4.0_obj_99.zip</code> and <code>partof_element_parts.txt</code>.</li>
+<li>From <code>isa_BP3D_4.0_obj_99.zip</code>, take <code>FJ2428.obj</code> (heart wall) and <code>FJ2561.obj</code> (spleen) and put them with the others.</li>
+<li>Run:</li>
+</ol>
+<pre><code class="language-bash">npm install --no-save meshoptimizer
+node tools/pack.mjs path/to/obj-folder path/to/partof_element_parts.txt
+</code></pre>
+<p>To add a part, add a line to <code>LIST</code> in <code>tools/pack.mjs</code> and an entry in <code>src/facts.js</code>, then run <code>node tools/measure.mjs</code>.</p>
+
+<h2 id="file-format">File format</h2>
+<p><code>body.bin</code> holds 16-bit points (x, y, z) followed by 16-bit triangle corners. A point in millimetres is <code>value / 65535 * span + lo</code>, with both numbers in <code>body.json</code>. X grows towards the left of the body, Y up, Z forward.</p>
+
+<p class="next"><a href="../use/">Back: Using it</a><a href="../run/">Next: Run and test it</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>

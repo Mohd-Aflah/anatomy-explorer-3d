@@ -1,1 +1,17 @@
-{"name":"anatomy-explorer-3d","version":"1.0.0","private":true,"description":"A 3D human body you can turn, look inside and learn from","author":"Mohammed Aflah <support@aflah.xyz>","license":"MIT","type":"module","scripts":{"start":"npx serve .","test":"node --test"}}
+{
+  "name": "anatomy-explorer-3d",
+  "version": "1.0.0",
+  "description": "A 3D human body you can turn, look inside and learn from",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test",
+    "site": "node site/build.mjs"
+  },
+  "author": "Mohammed Aflah <support@aflah.xyz> (https://aflah.xyz)",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "marked": "^18.4.5"
+  }
+}

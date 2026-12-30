@@ -2,43 +2,305 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>3D Anatomy Explorer by Mohammed Aflah</title>
-    <meta name="description" content="Turn a real human body in 3D, look inside it, and learn what each part does." />
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23c9d3f0'/><path d='M16 27C5 19 5 9 11 8c3 0 5 3 5 3s2-3 5-3c6 1 6 11-5 19z' fill='%23b8323a'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>3D Anatomy Explorer</title>
+<meta name="description" content="Turn a human body in 3D in your browser, isolate and cut open its 62 parts, follow blood, food and air through it, and test yourself. For learning, not medical advice.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://anatomy.aflah.xyz/">
+<meta property="og:title" content="3D Anatomy Explorer"><meta property="og:description" content="Turn a human body in 3D in your browser, isolate and cut open its 62 parts, follow blood, food and air through it, and test yourself. For learning, not medical advice."><meta property="og:image" content="https://anatomy.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:10}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<script src="./kit/kit.js" data-views="explore parts paths quiz about"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="src/style.css" />
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
   </head>
-  <body>
-    <canvas
-      id="view"
-      tabindex="0"
-      aria-label="3D body. Drag to turn it, scroll to zoom, press a part to read about it."
-    ></canvas>
-    <aside id="left">
-      <h1>3D anatomy explorer</h1>
-      <label for="find">Find a part</label
-      ><input id="find" list="names" autocomplete="off" placeholder="Pancreas" /><datalist id="names"></datalist>
-      <fieldset id="systems"><legend>Show</legend></fieldset>
-      <div class="row">
-        <button id="front">Front</button><button id="back">Back</button><button id="quiz">Quiz me</button>
-      </div>
-    </aside>
-    <aside id="card" aria-live="polite">
-      <h2 id="name">Loading the body</h2>
-      <p id="text"></p>
-      <div class="row" id="acts"></div>
-    </aside>
-    <a id="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
-    <p id="credit">
-      Body: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. For learning, not medical advice.
-    </p>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> 3D Anatomy Explorer</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> 3D Anatomy Explorer</a>
+  <nav aria-label="Main">
+    <div><p>Look</p><a href="./#explore" data-for="explore"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg> Explore</a><a href="./#parts" data-for="parts"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg> Parts</a></div>
+    <div><p>Learn</p><a href="./#paths" data-for="paths"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></svg> Paths</a><a href="./#quiz" data-for="quiz"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Quiz</a></div>
+    <div><p>Background</p><a href="./#about" data-for="about"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg> About the model</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/anatomy-explorer-3d"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For learning, not medical advice. Body: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, changed.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="explore" class="stack">
+        <header class="head">
+          <h1>Explore</h1>
+          <p>One adult male body in 62 parts. Turn it, press a part to read about it, or cut it open.</p>
+        </header>
+        <div class="bench">
+          <div class="stack tight">
+            <div data-slot="explore">
+              <div class="panel stage" id="stage">
+                <canvas
+                  tabindex="0"
+                  aria-label="3D body. Drag or use the arrow keys to turn it, scroll or press plus and minus to zoom, press a part to choose it."
+                ></canvas>
+                <p class="sign" hidden></p>
+                <p id="wait" role="status">Loading the body, 2.9 MB</p>
+                <a class="mark" href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a>
+              </div>
+            </div>
+            <div class="row" id="sides" role="group" aria-label="Look from">
+              <button type="button" data-side="front">Front</button>
+              <button type="button" data-side="back">Back</button>
+              <button type="button" data-side="left">Left</button>
+              <button type="button" data-side="right">Right</button>
+              <button type="button" data-side="above">Above</button>
+              <button type="button" id="near">Zoom in</button>
+              <button type="button" id="far">Zoom out</button>
+              <button type="button" id="save">Save picture</button>
+            </div>
+            <p class="quiet small">
+              Left and right are those of the body, so its left side is on your right when it faces you.
+            </p>
+          </div>
+          <div class="stack">
+            <section class="panel stack tight">
+              <label
+                >Find a part<input
+                  id="find"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Pancreas, or what it does: insulin"
+                  maxlength="60"
+              /></label>
+              <div id="found" class="row" role="group" aria-label="Parts found" hidden></div>
+              <div aria-live="polite">
+                <h2 id="name">The human body</h2>
+                <p id="text">Press any part to see what it does.</p>
+                <p id="size" class="quiet small"></p>
+              </div>
+              <div class="row" id="acts" hidden>
+                <button type="button" id="closer">Go closer</button>
+                <button type="button" id="alone" aria-pressed="false">Show only this</button>
+                <button type="button" id="hide">Hide</button>
+                <button type="button" id="share">Copy link</button>
+                <button type="button" id="all">Show everything</button>
+              </div>
+              <p id="done" class="quiet small" role="status"></p>
+              <div id="gone" class="row" hidden></div>
+            </section>
+            <section class="panel stack tight">
+              <h2>What is shown</h2>
+              <fieldset id="systems" class="ticks"><legend>Systems</legend></fieldset>
+              <label
+                ><span>Other parts, when one is chosen: <output id="glassy"></output></span
+                ><input type="range" id="glass" min="0" max="100" value="7"
+              /></label>
+              <label class="tick"><input type="checkbox" id="named" checked />Name beside the chosen part</label>
+            </section>
+            <section class="panel stack tight">
+              <h2>Cut open</h2>
+              <div class="row" id="axes" role="group" aria-label="Direction of the cut">
+                <button type="button" data-axis="" aria-pressed="true">No cut</button>
+                <button type="button" data-axis="depth" aria-pressed="false">Front to back</button>
+                <button type="button" data-axis="side" aria-pressed="false">Left to right</button>
+                <button type="button" data-axis="height" aria-pressed="false">Top to bottom</button>
+              </div>
+              <div id="cutting" class="stack tight" hidden>
+                <label
+                  ><span id="where"></span><input type="range" id="at" min="0" max="100" step="0.5" value="50"
+                /></label>
+                <label class="tick"><input type="checkbox" id="flip" />Keep the other half</label>
+                <p class="quiet small">Parts are surfaces without filling, so a cut shows their inner side.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="parts" class="stack">
+        <header class="head">
+          <h1>Parts</h1>
+          <p>
+            All parts with their size, measured from this model. It is one man's body, so these are not normal values.
+          </p>
+        </header>
+        <details class="note">
+          <summary>How these are measured</summary>
+          <p>
+            Width, height and depth are those of a box around the part as the body stands, so a slanted bone is longer
+            than its box is high. For parts with a left and a right side, the left one is measured.
+          </p>
+          <p>
+            Volume is what the outer surface encloses, so a hollow organ such as the stomach counts with its inside. For
+            the skin it is the layer itself. A dash means that no volume is given: the surface of the part is not
+            cleanly closed, or it is made of pieces that overlap, which would be counted twice.
+          </p>
+        </details>
+        <section class="panel stack tight">
+          <div class="line">
+            <label
+              >Search<input id="filter" type="search" autocomplete="off" placeholder="Name of a part" maxlength="60"
+            /></label>
+            <label>System<select id="system"></select></label>
+            <button type="button" id="csv">Save as CSV</button>
+          </div>
+          <p id="count" class="quiet small" role="status"></p>
+          <div class="scroll"><table id="rows"></table></div>
+        </section>
+      </section>
+
+      <section data-view="paths" class="stack">
+        <header class="head">
+          <h1>Paths</h1>
+          <p>Follow blood, food or air through the body, one part at a time.</p>
+        </header>
+        <div class="row" id="ways" role="group" aria-label="Paths"></div>
+        <div class="bench">
+          <div data-slot="paths"></div>
+          <div class="stack">
+            <section class="panel stack tight">
+              <div aria-live="polite">
+                <p class="quiet small" id="step"></p>
+                <h2 id="stop"></h2>
+                <p id="story"></p>
+              </div>
+              <div class="row">
+                <button type="button" id="earlier">Back</button>
+                <button type="button" id="later" class="main">Next</button>
+                <button type="button" id="open">Open in Explore</button>
+              </div>
+            </section>
+            <section class="panel">
+              <h2 id="way"></h2>
+              <p id="gist" class="quiet"></p>
+              <ol id="steps"></ol>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="quiz" class="stack">
+        <header class="head">
+          <h1>Quiz</h1>
+          <p>Find parts in 3D, name them and sort them into systems. Your results stay in this browser.</p>
+        </header>
+        <div class="bench">
+          <div data-slot="quiz"></div>
+          <div class="stack">
+            <form class="panel stack tight" id="setup">
+              <h2>New round</h2>
+              <fieldset id="kinds" class="ticks"><legend>Questions</legend></fieldset>
+              <fieldset id="topics" class="ticks"><legend>Systems to ask about</legend></fieldset>
+              <label
+                >Number of questions<select id="many">
+                  <option>5</option>
+                  <option selected>10</option>
+                  <option>20</option>
+                  <option value="99">All parts</option>
+                </select></label
+              >
+              <label class="tick"><input type="checkbox" id="weakly" />Only parts I got wrong before</label>
+              <p id="cannot" class="note warn" role="alert" hidden></p>
+              <div><button class="main">Start</button></div>
+            </form>
+            <section class="panel stack tight" id="round" hidden>
+              <div aria-live="polite">
+                <p class="quiet small" id="nth"></p>
+                <h2 id="question"></h2>
+                <p id="hint"></p>
+              </div>
+              <div id="options" class="options"></div>
+              <div id="verdict" class="note" hidden></div>
+              <div class="row" id="moves"></div>
+            </section>
+            <section class="panel stack tight" id="record"></section>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="about" class="stack">
+        <header class="head">
+          <h1>About the model</h1>
+          <p>Where the shapes come from, how they were made smaller, and what is missing.</p>
+        </header>
+        <dl class="facts">
+          <div>
+            <dt>Parts</dt>
+            <dd>62</dd>
+          </div>
+          <div>
+            <dt>Files of the dataset</dt>
+            <dd>999</dd>
+          </div>
+          <div>
+            <dt>Triangles</dt>
+            <dd>320,569</dd>
+          </div>
+          <div>
+            <dt>Download</dt>
+            <dd>2.9 <small>MB</small></dd>
+          </div>
+        </dl>
+        <div class="cols">
+          <section class="panel stack tight">
+            <h2>How it was made</h2>
+            <p>
+              The shapes come from
+              <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, an open dataset by
+              the Database Center for Life Science in Japan. It describes the body of one adult man.
+            </p>
+            <p>
+              A script merged 999 of its files into 62 named parts, removed fine detail until about 320,000 triangles
+              were left, and packed them into one file. The colours were chosen for this site and are not those of real
+              tissue.
+            </p>
+            <p>
+              The sizes on the page Parts were measured from this simplified model by a second script, which the tests
+              run again.
+            </p>
+          </section>
+          <section class="panel stack tight">
+            <h2>What is missing</h2>
+            <ul>
+              <li>Lung tissue. The airways and vessels of the lungs are there</li>
+              <li>The spinal cord and all nerves</li>
+              <li>The thyroid</li>
+              <li>Most muscles. The diaphragm, heart and tongue are there</li>
+              <li>The veins of the head and legs, and those that lead from the lungs to the heart</li>
+              <li>Female organs, because the model is a male body</li>
+            </ul>
+            <p>The dataset files used here do not hold them as complete parts, or they were left out.</p>
+          </section>
+          <section class="panel stack tight">
+            <h2>Limits</h2>
+            <ul>
+              <li>For learning. It is not medical advice</li>
+              <li>One body. Real bodies differ in size, shape and even in the course of their vessels</li>
+              <li>Small vessels and fine surface detail are simplified</li>
+              <li>The texts are short summaries written for this project. No doctor has reviewed them</li>
+              <li>A cut shows surfaces, not the tissue inside them as a real slice would</li>
+            </ul>
+          </section>
+          <section class="panel stack tight">
+            <h2>Licence</h2>
+            <p>
+              Body model: BodyParts3D, © The Database Center for Life Science, licensed under
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed here: parts were merged,
+              simplified and coloured. The model file stays under that licence. The code is under the MIT licence.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>
