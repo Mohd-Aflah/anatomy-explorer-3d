@@ -205,3 +205,112 @@ test('one damaged entry among the stored results does not lose the others', () =
     [12, 11, 10, 9, 8, 7, 6, 5, 4, 3],
   );
 });
+test('a pyramid and a double pyramid, which have slanted sides, have the volumes of their formulas', () => {
+  // prettier-ignore
+  const pyramid = join({ p: [0,0,0, 30,0,0, 0,30,0, 0,0,30], t: [0,2,1, 0,1,3, 0,3,2, 1,2,3] }),
+    // prettier-ignore
+    double = join({ p: [30,0,0, -30,0,0, 0,30,0, 0,-30,0, 0,0,30, 0,0,-30], t: [0,2,4, 2,1,4, 1,3,4, 3,0,4, 2,0,5, 1,2,5, 3,1,5, 0,3,5] });
+  assert.ok(closed(pyramid.position, pyramid.index));
+  assert.ok(Math.abs(volume(pyramid.position, pyramid.index) - 30 ** 3 / 6) < 0.01); // a sixth of the cube around it
+  assert.ok(inside(pyramid.position, pyramid.index, [5, 5, 5]) && !inside(pyramid.position, pyramid.index, [15, 15, 15]));
+  assert.ok(closed(double.position, double.index));
+  assert.ok(Math.abs(volume(double.position, double.index) - (4 / 3) * 30 ** 3) < 0.01);
+  assert.ok(inside(double.position, double.index, [9, 9, 9]) && !inside(double.position, double.index, [11, 11, 11]));
+  assert.deepEqual(measure(double, -100), { pair: false, size: [6, 6, 6], volume: 36 });
+  // turned inside out, the same surface encloses a negative volume, and the part gets none
+  const turned = { position: double.position, index: [...double.index].reverse() };
+  assert.ok(Math.abs(volume(turned.position, turned.index) + (4 / 3) * 30 ** 3) < 0.01);
+  assert.equal(measure(turned, -100).volume, null);
+});
+test('a part is a pair only when it has pieces on both sides and none across the middle', () => {
+  const left = box([10, 0, 0], [30, 10, 10]),
+    second = box([40, 0, 0], [50, 10, 10]),
+    right = box([-30, 0, 0], [-10, 10, 10]),
+    across = box([-5, 20, 0], [5, 30, 10]);
+  assert.deepEqual(measure(join(left, second), 0), { pair: false, size: [4, 1, 1], volume: 3 });
+  assert.deepEqual(measure(join(left, right, across), 0), { pair: false, size: [6, 3, 1], volume: 5 });
+  assert.deepEqual(measure(join(left, second, right), 0), { pair: true, size: [4, 1, 1], volume: 3 });
+});
+test('the CSV file quotes commas, quotation marks and line breaks, and leaves an unknown volume empty', () => {
+  const csv = toCSV([
+    { name: 'Ribs, left', system: 'Bones', pair: true, width: 1, height: 2.5, depth: 0, volume: null },
+    { name: 'The "funny" bone', system: 'Two\nlines', pair: false, width: 1, height: 2, depth: 3, volume: 0 },
+  ]);
+  assert.equal(
+    csv,
+    'Part,System,Measured,Width in cm,Height in cm,Depth in cm,Volume in ml\n' +
+      '"Ribs, left",Bones,left side only,1,2.5,0,\n' +
+      '"The ""funny"" bone","Two\nlines",whole part,1,2,3,0\n',
+  );
+});
+test('numbers sort as numbers, and equal rows stand by name whichever way the table is sorted', () => {
+  const list = [
+      { name: 'b', volume: 2, system: 'B' },
+      { name: 'a', volume: null, system: 'B' },
+      { name: 'c', volume: 2, system: 'A' },
+      { name: 'd', volume: 10, system: 'A' },
+    ],
+    names = (key, down) =>
+      sortRows(list, key, down)
+        .map((r) => r.name)
+        .join('');
+  assert.equal(names('volume', false), 'bcda');
+  assert.equal(names('volume', true), 'dbca');
+  assert.equal(names('system', false), 'cdab');
+  assert.equal(names('system', true), 'abcd');
+  assert.equal(list.map((r) => r.name).join(''), 'bacd'); // the list itself stays as it was
+});
+test('search ranks the exact name, names that start with the words, names that hold them, then facts', () => {
+  const facts = {
+    one: ['Large bowel', '#000000', 'It takes back water.'],
+    two: ['Bowel wall', '#000000', 'A made-up part.'],
+    three: ['Liver', '#000000', 'It sends bile to the bowel.'],
+    four: ['Bowel', '#000000', 'The whole tube.'],
+    five: ['Skull', '#000000', 'Bones of the head.'],
+  };
+  assert.deepEqual(search(facts, 'bowel'), ['four', 'two', 'one', 'three']);
+  assert.deepEqual(search(facts, 'BOWEL W'), ['two']);
+  assert.deepEqual(search(facts, 'bones'), ['five']);
+});
+test('a copied link keeps the page and drops the rest, and a link opens the first part it names', () => {
+  assert.equal(shareLink('https://anatomy.aflah.xyz/?part=liver#paths', null), 'https://anatomy.aflah.xyz/');
+  assert.equal(
+    shareLink('http://localhost:3000/sub/index.html?x=1', 'heart'),
+    'http://localhost:3000/sub/index.html?part=heart',
+  );
+  assert.equal(readLink('https://anatomy.aflah.xyz/?part=heart&part=liver', FACTS), 'heart');
+  for (const bad of ['?part=', '?part=Heart', '?PART=heart', '#?part=heart', '?part=__proto__'])
+    assert.equal(readLink('https://anatomy.aflah.xyz/' + bad, FACTS), null, bad);
+});
+test('the cut stays inside the box, and every direction can be turned round', () => {
+  const lo = [-10, 0, -5],
+    hi = [10, 100, 5];
+  assert.deepEqual(cut({ axis: 'height', at: -3 }, lo, hi), cut({ axis: 'height', at: 0 }, lo, hi));
+  assert.deepEqual(cut({ axis: 'height', at: 7 }, lo, hi), cut({ axis: 'height', at: 1 }, lo, hi));
+  const whole = cut({ axis: 'height', at: 1 }, lo, hi); // the slider at its end: the whole body stays
+  assert.ok(stays(whole, [0, 100, 0]) && stays(whole, [0, 0, 0]));
+  const left = cut({ axis: 'side', at: 0.75, flip: true }, lo, hi); // the cut is at x = 5
+  assert.ok(stays(left, [6, 0, 0]) && !stays(left, [4, 0, 0]));
+  const front = cut({ axis: 'depth', at: 0.5, flip: true }, lo, hi);
+  assert.ok(stays(front, [0, 0, 1]) && !stays(front, [0, 0, -1]));
+});
+test('the skin stays a veil, and a chosen part is drawn whatever else is set', () => {
+  const base = { systems: new Set(SYSTEMS.map(([s]) => s)), hidden: new Set(), chosen: 'heart' },
+    skin = (glass) => strength('skin', 'skin', { ...base, glass });
+  assert.ok(Math.abs(skin(0.07) - 0.0525) < 1e-12); // three quarters of the other parts
+  assert.equal(skin(1), 0.13);
+  assert.equal(skin(0), 0);
+  assert.equal(strength('skin', 'skin', { ...base, chosen: 'skin' }), 1);
+  assert.equal(strength('heart', 'heart', { ...base, hidden: new Set(['heart']), alone: true }), 1);
+  assert.equal(strength('aorta', 'heart', { ...base, glass: 0.5, along: new Set(['aorta']) }), 0.5);
+  assert.equal(strength('liver', 'digestion', { ...base, chosen: null, alone: true }), 1); // alone means nothing without a part
+});
+test('a short quiz asks as many parts as wanted, and the kinds of question come equally often', () => {
+  const quiz = makeQuiz({ parts: pool, systems, kinds, count: 10 });
+  assert.equal(quiz.length, 10);
+  assert.equal(new Set(quiz.map((q) => q.id)).size, 10);
+  assert.deepEqual(kinds.map((k) => quiz.filter((q) => q.kind === k).length).sort(), [3, 3, 4]);
+  const two = makeQuiz({ parts: pool, systems, kinds: ['find', 'system'], count: 5 });
+  assert.deepEqual(['find', 'system'].map((k) => two.filter((q) => q.kind === k).length), [3, 2]);
+  for (const q of two) assert.deepEqual(q.options, q.kind === 'find' ? undefined : systems);
+});
