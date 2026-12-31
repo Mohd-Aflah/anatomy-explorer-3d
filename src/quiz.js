@@ -47,12 +47,12 @@ export function recall(text, known) {
     const { record, rounds } = JSON.parse(text);
     return {
       record: Object.fromEntries(
-        Object.entries(record).filter(
+        Object.entries(record ?? {}).filter(
           ([id, v]) => known.has(id) && Array.isArray(v) && v.length === 2 && v.every(count),
         ),
       ),
-      rounds: rounds
-        .filter((r) => count(r.right) && count(r.total) && r.total > 0 && r.right <= r.total && count(r.time))
+      rounds: (Array.isArray(rounds) ? rounds : [])
+        .filter((r) => r && count(r.right) && count(r.total) && r.total > 0 && r.right <= r.total && count(r.time))
         .slice(0, 10),
     };
   } catch {

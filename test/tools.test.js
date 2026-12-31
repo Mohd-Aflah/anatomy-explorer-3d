@@ -188,3 +188,20 @@ test('stored results are read again, and damaged ones are left out', () => {
   );
   for (const bad of [null, '{', '[]', '{"record":3}']) assert.deepEqual(recall(bad, known), { record: {}, rounds: [] });
 });
+test('one damaged entry among the stored results does not lose the others', () => {
+  const known = new Set(['liver', 'heart']),
+    record = { liver: [2, 1] },
+    round = { right: 3, total: 5, time: 1 },
+    read = (kept) => recall(JSON.stringify(kept), known);
+  assert.deepEqual(read({ record, rounds: [null, round, 7, 'x'] }), { record, rounds: [round] });
+  assert.deepEqual(read({ record }), { record, rounds: [] });
+  assert.deepEqual(read({ record, rounds: 3 }), { record, rounds: [] });
+  assert.deepEqual(read({ record: null, rounds: [round] }), { record: {}, rounds: [round] });
+  assert.deepEqual(read({ rounds: [round] }), { record: {}, rounds: [round] });
+  // the newest round stands first, and ten are kept
+  const many = Array.from({ length: 12 }, (_, i) => ({ right: 1, total: 2, time: 12 - i }));
+  assert.deepEqual(
+    read({ record, rounds: many }).rounds.map((r) => r.time),
+    [12, 11, 10, 9, 8, 7, 6, 5, 4, 3],
+  );
+});
